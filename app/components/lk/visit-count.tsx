@@ -10,6 +10,9 @@ export function VisitCount() {
 		let counted = false;
 		try {
 			counted = sessionStorage.getItem("lk-visit") === "1";
+			const cached = Number(sessionStorage.getItem("lk-visit-total"));
+			// Already counted this session: reuse the total instead of calling the function again.
+			if (counted && cached) return setTotal(cached);
 		} catch {
 			// Storage blocked: count this load and move on.
 		}
@@ -20,6 +23,7 @@ export function VisitCount() {
 				setTotal(d.total);
 				try {
 					sessionStorage.setItem("lk-visit", "1");
+					sessionStorage.setItem("lk-visit-total", String(d.total));
 				} catch {}
 			})
 			.catch(() => {});

@@ -22,3 +22,8 @@ export function generateMetadata({ params }: { params: { id: string } }) {
 export default function BlogPostLayout({ children }: { children: React.ReactNode }) {
 	return children;
 }
+
+// Prebuild every post (slugs plus the legacy numeric ids) instead of rendering on demand.
+export function generateStaticParams() {
+	return [...blogsData.map((b) => b.slug), ...blogsData.map((_, i) => String(i))].map((id) => ({ id }));
+}

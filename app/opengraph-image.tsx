@@ -7,7 +7,6 @@ import { FLAGSHIPS } from "@/util/portfolio";
  * goes stale or depends on an image hosted somewhere else.
  */
 
-export const runtime = "edge";
 export const alt = "Laksh Nijhawan · Software Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
