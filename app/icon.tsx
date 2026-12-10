@@ -2,7 +2,6 @@ import { ImageResponse } from "next/server";
 
 /** Site icon: a white Instrument Serif "L" on a black rounded square. */
 
-export const runtime = "edge";
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
